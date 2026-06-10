@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dossier Infográfico: Árbol Filogénico de Umbrella Corp.</title>
+    
+    <!-- Fuentes Premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS para diseño fluido -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        biohazard: '#10b981',
+                        progenitor: '#a855f7',
+                        umbrella: '#ef4444',
+                        darkBg: '#060913',
+                        panelBg: '#0a0f1e'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados para efectos de laboratorio */
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(168, 85, 247, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 40%);
+        }
+
+        .grid-gridline {
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        @keyframes spin-slow {
+            100% { transform: rotate(360deg); }
+        }
+        .spin-slow {
+            animation: spin-slow 15s linear infinite;
+        }
+
+        /* Transiciones suaves */
+        .fade-content {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-darkBg text-slate-300 min-h-screen p-4 md:p-8 flex justify-center items-start">
+
+<div class="max-w-[1200px] w-full bg-panelBg/95 border-2 border-slate-800 rounded-2xl shadow-2xl p-6 md:p-10 relative overflow-hidden grid-gridline">
+    
+    <!-- HEADER -->
+    <header class="relative z-10 flex flex-col md:flex-row justify-between items-center border-b-2 border-slate-700 pb-6 mb-8 gap-4">
+        <div class="text-center md:text-left">
+            <h1 class="font-['Orbitron'] font-extrabold text-3xl md:text-4xl text-slate-100 tracking-wider uppercase">
+                Base de Datos Clasificada
+            </h1>
+            <p class="font-['Share+Tech+Mono'] text-sm md:text-base text-slate-400 mt-1 uppercase tracking-widest">
+                Infografia Sobre Virus-T y Virus Progenitor C.P.C 
+            </p>
+        </div>
+        <div class="flex items-center gap-4 text-umbrella font-['Orbitron'] font-bold text-sm md:text-base tracking-widest bg-red-950/20 px-4 py-2 rounded-lg border border-red-900/30">
+            <span>UMBRELLA CORP. ACCESO NIVEL 4</span>
+            <i class="fa-solid fa-circle-radiation text-3xl spin-slow"></i>
+        </div>
+    </header>
+
+    <!-- CONTROL PANEL (INTERACTIVE TABS) -->
+    <div class="relative z-10 mb-8 bg-slate-900/80 p-2 rounded-xl border border-slate-850 flex flex-wrap gap-2 justify-center">
+        <button onclick="switchTab('all')" id="tab-all" class="tab-btn font-['Orbitron'] px-4 py-2.5 rounded-lg text-sm md:text-base font-bold transition-all flex items-center gap-2 bg-slate-800 text-slate-100 border border-slate-700">
+            <i class="fa-solid fa-table-columns"></i> Vista Comparativa
+        </button>
+        <button onclick="switchTab('progenitor')" id="tab-progenitor" class="tab-btn font-['Orbitron'] px-4 py-2.5 rounded-lg text-sm md:text-base font-bold transition-all flex items-center gap-2 text-slate-400 hover:text-progenitor hover:bg-purple-950/20">
+            <i class="fa-solid fa-dna text-progenitor"></i> Expediente: Virus Progenitor
+        </button>
+        <button onclick="switchTab('tyrant')" id="tab-tyrant" class="tab-btn font-['Orbitron'] px-4 py-2.5 rounded-lg text-sm md:text-base font-bold transition-all flex items-center gap-2 text-slate-400 hover:text-biohazard hover:bg-emerald-950/20">
+            <i class="fa-solid fa-biohazard text-biohazard"></i> Expediente: Virus Tyrant (T)
+        </button>
+        <button onclick="switchTab('bridge')" id="tab-bridge" class="tab-btn font-['Orbitron'] px-4 py-2.5 rounded-lg text-sm md:text-base font-bold transition-all flex items-center gap-2 text-slate-400 hover:text-amber-400 hover:bg-amber-950/20">
+            <i class="fa-solid fa-circle-nodes text-amber-400"></i> Hibridación y Conexión
+        </button>
+    </div>
+
+    <!-- SECCIÓN INTERACTIVA DE EXPEDIENTES -->
+    <main class="relative z-10 min-h-[500px]">
+
+        <!-- DOSSIER 1: VIRUS PROGENITOR (EL ORIGEN) -->
+        <section id="view-progenitor" class="fade-content grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
+            <div class="lg:col-span-5 flex flex-col justify-between bg-purple-950/10 border border-purple-900/30 p-6 rounded-xl relative">
+                <div class="absolute top-4 right-4 bg-purple-500/10 text-purple-400 px-3 py-1 rounded text-xs font-['Share+Tech+Mono'] uppercase border border-purple-500/20">
+                    Clasificación: Cepa Ancestral
+                </div>
+                <div>
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-progenitor/10 rounded-lg flex items-center justify-center text-progenitor text-2xl border border-progenitor/20">
+                            <i class="fa-solid fa-dna"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-['Orbitron'] text-2xl font-bold text-purple-300">Virus Progenitor</h2>
+                            <p class="font-['Share+Tech+Mono'] text-xs text-progenitor uppercase tracking-wider">Cepa Base / Extracción Orgánica</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-400 leading-relaxed text-sm mb-4">
+                        Patógeno originario descubierto en las profundidades de África Occidental en 1966. Este virus de estructura ARN de doble hélice altera directamente la secuenciación metabólica celular de forma instantánea.
+                    </p>
+                </div>
+                
+                <!-- Imagen -->
+                <div class="w-full h-[220px] rounded-lg overflow-hidden border border-purple-900/20 shadow-inner my-4">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/7966897924167481381_0" 
+                         alt="Flor Sonnentreppe - Escalera del Sol" 
+                         class="w-full h-full object-cover grayscale opacity-90 contrast-125 hover:grayscale-0 transition-all duration-500"
+                         onerror="this.src='https://placehold.co/600x400/1a102f/a855f7?text=Flor+Sonnentreppe'">
+                </div>
+                
+                <div class="font-['Share+Tech+Mono'] bg-purple-950/30 p-3 rounded border border-purple-900/20 text-xs">
+                    <span class="text-progenitor font-bold">ESTADO OPERATIVO:</span> No militarizable directamente debido a su letalidad termonuclear biológica.
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-slate-900/40 border border-slate-800 p-6 rounded-xl flex flex-col justify-between">
+                <div>
+                    <h3 class="font-['Orbitron'] text-lg font-bold text-slate-100 mb-4 border-b border-slate-800 pb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-purple-400"></i> Ficha Científica del Progenitor
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex gap-3">
+                            <span class="text-progenitor text-lg"><i class="fa-solid fa-circle-dot"></i></span>
+                            <div>
+                                <strong class="text-slate-200 block text-base">Origen de Extracción:</strong>
+                                <p class="text-slate-400 text-sm">Aislado a partir de la savia de la flor sagrada <em>Sonnentreppe</em> (Escalera del Sol) en la tribu subterránea de los Ndipaya.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-progenitor text-lg"><i class="fa-solid fa-skull"></i></span>
+                            <div>
+                                <strong class="text-slate-200 block text-base">Toxicidad y Letalidad:</strong>
+                                <p class="text-slate-400 text-sm">Provoca necrosis orgánica instantánea del 99.9%. El sistema digestivo y nervioso del huésped colapsa en minutos por una hiperreacción inmune celular.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-progenitor text-lg"><i class="fa-solid fa-star-of-life"></i></span>
+                            <div>
+                                <strong class="text-slate-200 block text-base">Efecto de Adaptabilidad Extrema (0.1%):</strong>
+                                <p class="text-slate-400 text-sm">En personas con genes altamente selectivos, induce mejoras musculares, incremento de la capacidad mental y regeneración celular sin deformaciones (Proyecto Wesker).</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mt-6 p-4 bg-purple-950/10 border-l-4 border-progenitor rounded-r">
+                    <span class="font-bold text-purple-300 text-sm block uppercase">Bioética y Ciudadanía:</span>
+                    <p class="text-slate-400 text-xs mt-1">El virus Progenitor representa el peligro de monopolizar la naturaleza: Umbrella eliminó a poblaciones autóctonas de África para apoderarse de este único foco biológico.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- DOSSIER 2: VIRUS TYRANT (EL RESULTADO DE COMBATE) -->
+        <section id="view-tyrant" class="fade-content grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
+            <div class="lg:col-span-5 flex flex-col justify-between bg-emerald-950/10 border border-emerald-900/30 p-6 rounded-xl relative">
+                <div class="absolute top-4 right-4 bg-emerald-500/10 text-emerald-400 px-3 py-1 rounded text-xs font-['Share+Tech+Mono'] uppercase border border-emerald-500/20">
+                    Clasificación: Arma Biológica
+                </div>
+                <div>
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-biohazard/10 rounded-lg flex items-center justify-center text-biohazard text-2xl border border-biohazard/20">
+                            <i class="fa-solid fa-biohazard"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-['Orbitron'] text-2xl font-bold text-emerald-300">Virus Tyrant (Virus T)</h2>
+                            <p class="font-['Share+Tech+Mono'] text-xs text-biohazard uppercase tracking-wider">Cepa Estabilizada / Bio-Armamento</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-400 leading-relaxed text-sm mb-4">
+                        Versión atenuada y rediseñada artificialmente por el Dr. James Marcus en los laboratorios Arklay. Su propósito es ser inyectable en sujetos comunes para su posterior control militarizado.
+                    </p>
+                </div>
+                
+                <!-- Imagen -->
+                <div class="w-full h-[220px] rounded-lg overflow-hidden border border-emerald-900/20 shadow-inner my-4">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/10670315395939441160_0" 
+                         alt="Virus T bajo microscopio" 
+                         class="w-full h-full object-cover grayscale opacity-90 contrast-125 hover:grayscale-0 transition-all duration-500"
+                         onerror="this.src='https://placehold.co/600x400/081f14/10b981?text=Virus+T'">
+                </div>
+                
+                <div class="font-['Share+Tech+Mono'] bg-emerald-950/30 p-3 rounded border border-emerald-900/20 text-xs">
+                    <span class="text-biohazard font-bold">ESTADO OPERATIVO:</span> Activo. Desató la destrucción accidental de Raccoon City debido a fugas en ductos e infectar el suministro de agua.
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-slate-900/40 border border-slate-800 p-6 rounded-xl flex flex-col justify-between">
+                <div>
+                    <h3 class="font-['Orbitron'] text-lg font-bold text-slate-100 mb-4 border-b border-slate-800 pb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-vial-virus text-emerald-400"></i> Ficha Científica del Virus T
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex gap-3">
+                            <span class="text-biohazard text-lg"><i class="fa-solid fa-circle-dot"></i></span>
+                            <div>
+                                <strong class="text-slate-200 block text-base">Mecanismo de Infección Humana:</strong>
+                                <p class="text-slate-400 text-sm">Ataca e inflama el neocórtex cerebral (responsable del raciocinio y memoria), destruyendo la consciencia pero conservando activas las funciones basales (hambre e instinto motriz de supervivencia).</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-biohazard text-lg"><i class="fa-solid fa-dna"></i></span>
+                            <div>
+                                <strong class="text-slate-200 block text-base">Hibridación Genética:</strong>
+                                <p class="text-slate-400 text-sm">Se diseñó cruzando material del virus progenitor con genes adaptativos de anélidos. Esto facilitó que saltara las defensas inmunitarias tradicionales sin provocar necrosis celular inmediata.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-biohazard text-lg"><i class="fa-solid fa-shield-virus"></i></span>
+                            <div>
+                                <strong class="text-slate-200 block text-base">Transmisibilidad de Vectores:</strong>
+                                <p class="text-slate-400 text-sm">Altamente contagioso por fluidos y contacto tisular (mordidas) y, bajo ciertas temperaturas extremas, a través de aerosoles inestables en el aire.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mt-6 p-4 bg-emerald-950/10 border-l-4 border-biohazard rounded-r">
+                    <span class="font-bold text-emerald-300 text-sm block uppercase">Alerta Sanitaria de la Ciudadanía:</span>
+                    <p class="text-slate-400 text-xs mt-1">El virus T ilustra cómo la falta de regulación externa de corporaciones biotecnológicas privadas puede desencadenar crisis pandémicas a nivel mundial sin controles estatales previos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: EL VÍNCULO/CONEXIÓN INTERACTIVA (EL PUENTE) -->
+        <section id="view-bridge" class="fade-content bg-slate-900/50 border border-slate-800 p-6 md:p-8 rounded-xl mb-8">
+            <h3 class="font-['Orbitron'] text-xl font-bold text-slate-100 mb-6 flex items-center gap-3 border-b border-slate-850 pb-3">
+                <i class="fa-solid fa-arrows-split-up-and-left text-amber-500"></i> ¿Cómo se separan y cómo se conectan?
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center text-center">
+                <!-- Origen -->
+                <div class="bg-purple-950/20 border border-purple-900/40 p-5 rounded-xl">
+                    <span class="font-['Orbitron'] text-sm tracking-wider font-bold text-purple-400 block mb-2">1. EL ORIGEN NATURAL</span>
+                    <h4 class="font-bold text-lg text-slate-200">Virus Progenitor</h4>
+                    <p class="text-slate-400 text-xs mt-2 leading-relaxed">
+                        Extremadamente letal e inestable. Destruye a sus huéspedes antes de poder mutarlos de manera útil o predecible.
+                    </p>
+                </div>
+
+                <!-- Puente -->
+                <div class="flex flex-col items-center py-4 relative">
+                    <div class="w-full absolute top-1/2 left-0 h-0.5 border-t-2 border-dashed border-amber-600/30 z-0 hidden md:block"></div>
+                    <div class="bg-slate-900 border-2 border-amber-500 text-amber-500 rounded-full w-14 h-14 flex items-center justify-center text-xl shadow-lg relative z-10 animate-pulse">
+                        <i class="fa-solid fa-code-merge"></i>
+                    </div>
+                    <span class="font-['Share+Tech+Mono'] text-xs text-amber-400 mt-3 font-bold uppercase relative z-10">Síntesis por Sanguijuelas</span>
+                    <p class="text-slate-400 text-xs text-center mt-1 max-w-[200px] relative z-10 leading-normal">
+                        El ADN de sanguijuela absorbió el exceso de virulencia del Progenitor, atenuando sus efectos.
+                    </p>
+                </div>
+
+                <!-- Resultado -->
+                <div class="bg-emerald-950/20 border border-emerald-900/40 p-5 rounded-xl">
+                    <span class="font-['Orbitron'] text-sm tracking-wider font-bold text-emerald-400 block mb-2">2. EL RESULTADO SINTÉTICO</span>
+                    <h4 class="font-bold text-lg text-slate-200">Virus Tyrant (Virus T)</h4>
+                    <p class="text-slate-400 text-xs mt-2 leading-relaxed">
+                        Cepa estable. Preserva vivas las células motoras del cuerpo, lo que permite crear soldados biológicos controlados (B.O.W.).
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-8 bg-slate-950/60 p-5 rounded-xl border border-slate-800">
+                <h4 class="font-['Orbitron'] text-sm font-bold text-amber-400 uppercase tracking-widest mb-2">Investigación Histórica del Experimento</h4>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    <strong>Dr. James Marcus (1977):</strong> Tras años de frustraciones científicas donde el virus progenitor mataba instantáneamente a sus conejillos de indias en los laboratorios de Umbrella, Marcus descubrió que ciertas especies de gusanos y sanguijuelas poseían un sistema inmunológico celular capaz de tolerar el virus. 
+                    Al inyectar y cruzar el ADN de la sanguijuela en el material genético del virus Progenitor, obtuvo una cepa atenuada que no colapsaba al huésped y permitía la reestructuración física. **Así nació el Virus T, separándose para siempre de su naturaleza original puramente letal.**
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PANEL INFERIOR DINÁMICO: SÍNTOMAS Y VARIANTES -->
+    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8 border-t border-slate-800">
+        
+        <!-- SÍNTOMAS DEL VIRUS T -->
+        <section class="lg:col-span-7 bg-slate-900/40 border border-slate-800 p-6 rounded-xl">
+            <h3 class="font-['Orbitron'] text-lg font-bold text-slate-100 mb-4 border-b border-slate-800 pb-2 flex items-center gap-2">
+                <i class="fa-solid fa-triangle-exclamation text-umbrella"></i> Sintomatología y Progresión Humana (Virus T)
+            </h3>
+            <div class="flex flex-col gap-4">
+                <div class="flex gap-4 items-start">
+                    <span class="font-['Share+Tech+Mono'] bg-red-950/40 text-red-400 border border-red-900/30 text-xs px-2 py-1 rounded whitespace-nowrap">Día 1-2 • Incubación</span>
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-200">Fase de Fiebre Pruriginosa</h4>
+                        <p class="text-slate-400 text-xs">Ardor interno masivo, picazón extrema (prurito), dolor crónico en articulaciones e hipersensibilidad a la luz solar.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4 items-start">
+                    <span class="font-['Share+Tech+Mono'] bg-red-950/40 text-red-400 border border-red-900/30 text-xs px-2 py-1 rounded whitespace-nowrap">Día 3-4 • Degradación</span>
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-200">Fase de Necrosis Cutánea</h4>
+                        <p class="text-slate-400 text-xs">Descamación progresiva y caída capilar por parálisis circulatoria periférica. Comienzan las lagunas mentales y agresión verbal desmedida.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4 items-start">
+                    <span class="font-['Share+Tech+Mono'] bg-red-950/40 text-red-400 border border-red-900/30 text-xs px-2 py-1 rounded whitespace-nowrap">Día 5-6 • Estado Motor</span>
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-200">Colapso del Córtex e Hiperforia</h4>
+                        <p class="text-slate-400 text-xs">Pérdida de la consciencia humana de manera irreversible. Reactivación cardíaca residual impulsada por pura adrenalina e instinto agresivo de alimentación.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MUTACIONES Y VARIANTES -->
+        <section class="lg:col-span-5 bg-slate-900/40 border border-slate-800 p-6 rounded-xl">
+            <h3 class="font-['Orbitron'] text-lg font-bold text-slate-100 mb-4 border-b border-slate-800 pb-2 flex items-center gap-2">
+                <i class="fa-solid fa-flask-vial text-biohazard"></i> Mutaciones y Variantes Clave
+            </h3>
+            <div class="space-y-3">
+                <div class="bg-slate-950/50 p-3 rounded border border-slate-850 flex items-center gap-3">
+                    <span class="text-biohazard text-xl"><i class="fa-solid fa-shield-virus"></i></span>
+                    <div>
+                        <h4 class="font-['Orbitron'] text-xs font-bold text-slate-200">Proceso V-ACT (Crimson Head)</h4>
+                        <p class="text-slate-400 text-xs">Si el infectado entra en muerte clínica, el virus muta aceleradamente, dotándole de garras óseas y velocidad extrema.</p>
+                    </div>
+                </div>
+                <div class="bg-slate-950/50 p-3 rounded border border-slate-850 flex items-center gap-3">
+                    <span class="text-biohazard text-xl"><i class="fa-solid fa-dna"></i></span>
+                    <div>
+                        <h4 class="font-['Orbitron'] text-xs font-bold text-slate-200">Variante NE-T (Némesis)</h4>
+                        <p class="text-slate-400 text-xs">Hibridación del Virus T que implanta un parásito orgánico para mantener intactas ciertas capacidades cognitivas y tácticas del sujeto.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="relative z-10 mt-8 pt-6 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+        <div class="flex items-center gap-2">
+            <i class="fa-solid fa-shield-halved text-slate-600"></i>
+            <span>Curso 3°Medio D - Fecha: 03/06/26 - Instituto Bernardo O'higgins</span>
+        </div>
+        <div>Nombres: Daniela Muñoz, Maximo Santander, Benjamin Albornoz, Victor hurtado</div>
+    </footer>
+
+</div>
+
+<!-- SCRIPT DE NAVEGACIÓN Y FILTRO -->
+<script>
+    function switchTab(tabId) {
+        // 1. Obtener todas las pestañas y vistas
+        const buttons = document.querySelectorAll('.tab-btn');
+        const viewProgenitor = document.getElementById('view-progenitor');
+        const viewTyrant = document.getElementById('view-tyrant');
+        const viewBridge = document.getElementById('view-bridge');
+
+        // 2. Reiniciar clases de botones
+        buttons.forEach(btn => {
+            btn.classList.remove('bg-slate-800', 'text-slate-100', 'border', 'border-slate-700', 'text-progenitor', 'text-biohazard', 'text-amber-400');
+            btn.classList.add('text-slate-400');
+        });
+
+        // 3. Activar el botón correspondiente
+        const activeBtn = document.getElementById(`tab-${tabId}`);
+        activeBtn.classList.remove('text-slate-400');
+        
+        if (tabId === 'all') {
+            activeBtn.classList.add('bg-slate-800', 'text-slate-100', 'border', 'border-slate-700');
+            
+            // Mostrar ambas vistas de virus y la de conexión de forma conjunta
+            viewProgenitor.classList.remove('hidden');
+            viewTyrant.classList.remove('hidden');
+            viewBridge.classList.remove('hidden');
+        } else if (tabId === 'progenitor') {
+            activeBtn.classList.add('bg-purple-950/30', 'text-progenitor', 'border', 'border-purple-900/40');
+            
+            // Mostrar solo Progenitor
+            viewProgenitor.classList.remove('hidden');
+            viewTyrant.classList.add('hidden');
+            viewBridge.classList.add('hidden');
+        } else if (tabId === 'tyrant') {
+            activeBtn.classList.add('bg-emerald-950/30', 'text-biohazard', 'border', 'border-emerald-900/40');
+            
+            // Mostrar solo Tyrant
+            viewProgenitor.classList.add('hidden');
+            viewTyrant.classList.remove('hidden');
+            viewBridge.classList.add('hidden');
+        } else if (tabId === 'bridge') {
+            activeBtn.classList.add('bg-amber-950/30', 'text-amber-400', 'border', 'border-amber-900/40');
+            
+            // Mostrar solo el Puente
+            viewProgenitor.classList.add('hidden');
+            viewTyrant.classList.add('hidden');
+            viewBridge.classList.remove('hidden');
+        }
+    }
+
+    // Inicializar con la vista "All" (Comparativa) por defecto
+    window.onload = function() {
+        switchTab('all');
+    }
+</script>
+
+</body>
+</html>
